@@ -458,7 +458,10 @@ export type PaymentLinkStatus = 'active' | 'inactive'
 export type CreatePaymentLinkInput = {
   title: string
   description?: string
-  amount: string
+  amount?: string
+  amountType?: 'fixed' | 'custom'
+  minAmount?: string
+  suggestedAmounts?: string[]
   amountMode?: 'exact' | 'auto'
   settlementAsset?: Asset
   acceptedAssets: AcceptedAssetInput[]
@@ -484,7 +487,10 @@ export type PaymentLink = {
   slug: string
   title: string
   description: string | null
-  amount: string
+  amount: string | null
+  amountType?: 'fixed' | 'custom'
+  minAmount?: string
+  suggestedAmounts?: string[]
   amountMode: 'exact' | 'auto'
   settlementAsset: Asset | null
   acceptedAssets: AcceptedAssetInput[]

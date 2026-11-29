@@ -22,6 +22,9 @@ export class PaymentLinksApi {
           title: input.title,
           description: input.description,
           amount: input.amount,
+          amount_type: input.amountType,
+          min_amount: input.minAmount,
+          suggested_amounts: input.suggestedAmounts,
           amount_mode: input.amountMode,
           settlement_asset: input.settlementAsset,
           accepted_assets: input.acceptedAssets,
@@ -113,7 +116,10 @@ type WirePaymentLink = {
   slug: string
   title: string
   description: string | null
-  amount: string
+  amount: string | null
+  amount_type?: PaymentLink['amountType']
+  min_amount?: string
+  suggested_amounts?: string[]
   amount_mode: PaymentLink['amountMode']
   settlement_asset: PaymentLink['settlementAsset']
   accepted_assets: PaymentLink['acceptedAssets']
@@ -150,6 +156,9 @@ function fromWire(wire: WirePaymentLink): PaymentLink {
     title: wire.title,
     description: wire.description,
     amount: wire.amount,
+    ...(wire.amount_type ? { amountType: wire.amount_type } : {}),
+    ...(wire.min_amount ? { minAmount: wire.min_amount } : {}),
+    ...(wire.suggested_amounts ? { suggestedAmounts: wire.suggested_amounts } : {}),
     amountMode: wire.amount_mode,
     settlementAsset: wire.settlement_asset,
     acceptedAssets: wire.accepted_assets,
