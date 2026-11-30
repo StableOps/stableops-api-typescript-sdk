@@ -414,7 +414,7 @@ export type MerchantInvoiceCheckoutSession = {
   paymentOrder: PaymentOrder
 }
 
-export type RefundStatus = 'requested' | 'submitted' | 'confirmed' | 'failed' | 'canceled'
+export type RefundStatus = 'requested' | 'submitted' | 'manual_review' | 'confirmed' | 'failed' | 'canceled'
 
 export type CreateRefundInput = {
   paymentOrderId: string
